@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MNO — Proposta Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-light: #fffefa;
+  --cream: #f5e6c8;
+  --cream-light: #fffef8;
+  --red: #e8344e;
+  --red-dark: #c42a40;
+  --text-dark: #0a0a0a;
+  --text-light: #fffefa;
+  --text-muted: rgba(255, 254, 250, 0.5);
+  --text-muted-dark: rgba(10, 10, 10, 0.5);
+  --serif: 'Playfair Display', 'Georgia', serif;
+  --sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---- NAV ---- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
+  transition: opacity 0.4s;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+}
+.nav-links a:hover { opacity: 0.5; }
+
+/* ---- SECTIONS ---- */
+section {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---- COVER ---- */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 48px;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 600px; height: 600px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(232, 52, 78, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-logo {
+  font-family: var(--serif);
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 0.9;
+  margin-bottom: 40px;
+  position: relative;
+}
+.cover-logo span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s ease forwards;
+}
+.cover-logo span:nth-child(2) { animation-delay: 0.1s; }
+.cover-logo span:nth-child(3) { animation-delay: 0.2s; }
+.cover-sub {
+  font-family: var(--sans);
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: fadeIn 1s 0.6s ease forwards;
+}
+.cover-line {
+  width: 1px;
+  height: 80px;
+  background: var(--red);
+  margin-top: 60px;
+  opacity: 0;
+  animation: growDown 1s 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes growDown {
+  to { opacity: 1; }
+}
+
+/* ---- PROJECT INTRO ---- */
+.project-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+.project-intro-text {
+  background: var(--bg-dark);
+  padding: 120px 64px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.project-intro-text h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 32px;
+}
+.project-intro-text p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 400px;
+  line-height: 1.7;
+}
+.project-intro-visual {
+  background: linear-gradient(135deg, #c9a96e 0%, #e8d5a8 30%, #f0e4c4 50%, #c9a96e 100%);
+  position: relative;
+  overflow: hidden;
+}
+.project-intro-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+
+/* ---- SPIN SECTION ---- */
+.spin-section {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 120px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+  margin-bottom: 48px;
+  font-weight: 500;
+}
+.spin-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 64px;
+  max-width: 700px;
+}
+.spin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+}
+.spin-card {
+  border-top: 2px solid var(--text-dark);
+  padding-top: 24px;
+}
+.spin-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.spin-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted-dark);
+}
+
+/* ---- MARKET ANALYSIS ---- */
+.market-section {
+  background: var(--bg-dark);
+  padding: 120px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.market-section .section-label {
+  color: var(--text-muted);
+}
+.market-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 64px;
+}
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+}
+.market-card {
+  border-top: 1px solid rgba(255,254,250,0.15);
+  padding-top: 24px;
+}
+.market-card .num {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--red);
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.market-card h3 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.market-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ---- RESULTS ---- */
+.results-section {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 120px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.results-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 64px;
+}
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+}
+.result-card {
+  position: relative;
+  padding: 32px 0;
+}
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40px; height: 3px;
+  background: var(--red);
+}
+.result-card .tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.result-card h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.result-card p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-muted-dark);
+}
+
+/* ---- MOMENTO COVERS ---- */
+.momento-cover {
+  display: grid;
+  grid-template-columns: 100px 1fr 380px;
+  min-height: 100vh;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+.momento-num {
+  display: flex;
+  align-items: flex-end;
+  padding: 64px 0 64px 48px;
+}
+.momento-num span {
+  font-family: var(--serif);
+  font-size: clamp(8rem, 20vw, 14rem);
+  font-weight: 400;
+  line-height: 0.8;
+  color: #fff;
+}
+.momento-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 64px;
+}
+.momento-content .label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.momento-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 40px;
+}
+.momento-content p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.7;
+}
+.momento-visual {
+  position: relative;
+  overflow: hidden;
+}
+.momento-visual .gradient-blob {
+  position: absolute;
+  inset: 0;
+}
+.gradient-1 {
+  background: linear-gradient(160deg, #e8344e 0%, #c9a96e 30%, #4a7fb5 60%, #e8344e 100%);
+  filter: blur(40px) saturate(1.2);
+}
+.gradient-2 {
+  background: linear-gradient(200deg, #4ab5e8 0%, #e84a9c 40%, #e8c94a 80%);
+  filter: blur(40px) saturate(1.2);
+}
+.gradient-3 {
+  background: linear-gradient(140deg, #4ae85a 0%, #4a7fb5 50%, #e84a9c 100%);
+  filter: blur(40px) saturate(1.2);
+}
+
+/* ---- DETAIL SECTION ---- */
+.detail-section {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 120px 48px;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1200px;
+}
+.detail-card {
+  padding: 32px 0;
+  border-top: 2px solid var(--text-dark);
+}
+.detail-card .code {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.detail-card h3 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.detail-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted-dark);
+}
+.detail-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 64px;
+}
+.detail-section-title h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+}
+.detail-section-title .big-label {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 300;
+  color: var(--text-muted-dark);
+  text-align: right;
+  line-height: 1.1;
+}
+
+/* ---- ENTREGÁVEIS ---- */
+.deliverables-section {
+  background: var(--bg-dark);
+  padding: 120px 48px;
+  min-height: 80vh;
+}
+.deliverables-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 64px;
+}
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+}
+.deliverable-item {
+  border: 1px solid rgba(255,254,250,0.1);
+  padding: 40px 32px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.deliverable-item:hover {
+  border-color: var(--red);
+  background: rgba(232, 52, 78, 0.03);
+}
+.deliverable-item .num {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+.deliverable-item h3 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.deliverable-item p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.deliverable-item .gain {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* ---- FRAMEWORK ---- */
+.framework-section {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 120px 48px;
+  min-height: 80vh;
+}
+.framework-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+.framework-sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+  margin-bottom: 80px;
+}
+.framework-steps {
+  display: flex;
+  gap: 0;
+  max-width: 1200px;
+  position: relative;
+}
+.framework-step {
+  flex: 1;
+  text-align: center;
+  padding: 40px 24px;
+  position: relative;
+}
+.framework-step::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-dark);
+  background: var(--bg-light);
+  z-index: 1;
+}
+.framework-step::after {
+  content: '';
+  position: absolute;
+  top: 40px; left: calc(50% + 40px);
+  width: calc(100% - 80px);
+  height: 1px;
+  background: rgba(10,10,10,0.15);
+}
+.framework-step:last-child::after { display: none; }
+.framework-step h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 100px;
+  margin-bottom: 12px;
+}
+.framework-step p {
+  font-size: 0.8rem;
+  color: var(--text-muted-dark);
+  line-height: 1.6;
+}
+.framework-notes {
+  display: flex;
+  gap: 48px;
+  margin-top: 80px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(10,10,10,0.1);
+}
+.framework-notes span {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text-muted-dark);
+}
+
+/* ---- CRONOGRAMA ---- */
+.cronograma-section {
+  background: var(--bg-dark);
+  padding: 120px 48px;
+  min-height: 60vh;
+}
+.cronograma-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 48px;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  max-width: 1200px;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px; left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,254,250,0.15);
+}
+.timeline-item {
+  padding: 40px 24px 0 0;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 6px; left: 0;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.timeline-item h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.timeline-item .duration {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.timeline-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.crono-notes {
+  display: flex;
+  gap: 32px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,254,250,0.08);
+}
+.crono-notes span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---- INVESTIMENTO ---- */
+.invest-section {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 120px 48px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.invest-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  width: 100%;
+}
+.invest-left h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.invest-left .service-name {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+  margin-bottom: 48px;
+}
+.price-main {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.price-alt {
+  font-size: 1rem;
+  color: var(--text-muted-dark);
+  margin-bottom: 8px;
+}
+.price-note {
+  font-size: 0.85rem;
+  color: var(--text-muted-dark);
+  margin-top: 32px;
+  line-height: 1.7;
+}
+.invest-right h3 {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.incluso-list {
+  list-style: none;
+}
+.incluso-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.incluso-list li::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.exclusion {
+  margin-top: 32px;
+  font-size: 0.8rem;
+  color: var(--text-muted-dark);
+  font-style: italic;
+}
+
+/* ---- PRÓXIMOS PASSOS ---- */
+.next-steps {
+  background: var(--bg-dark);
+  padding: 120px 48px;
+  min-height: 60vh;
+}
+.next-steps h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 64px;
+}
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  max-width: 1000px;
+}
+.step-item {
+  text-align: center;
+  padding: 40px 24px;
+  border: 1px solid rgba(255,254,250,0.1);
+  border-radius: 200px;
+  transition: border-color 0.3s;
+}
+.step-item:hover { border-color: var(--red); }
+.step-item h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.step-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---- VALUES ---- */
+.values-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: var(--bg-dark);
+}
+.values-visual {
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.values-visual-inner {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  text-align: center;
+  line-height: 1.3;
+  padding: 48px;
+  color: var(--cream);
+}
+.values-content {
+  padding: 120px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.values-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 64px;
+  letter-spacing: 0.02em;
+}
+.value-item {
+  margin-bottom: 40px;
+}
+.value-item h3 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255,254,250,0.3);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+.value-item p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+/* ---- FOOTER ---- */
+.footer {
+  background: var(--bg-dark);
+  padding: 120px 48px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer-big {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  margin-bottom: 48px;
+  color: var(--cream-light);
+}
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+.footer-contacts a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+.footer-contacts a:hover { color: var(--cream); }
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,254,250,0.08);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ---- URGENCY ---- */
+.urgency-section {
+  background: var(--bg-dark);
+  padding: 120px 48px;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.urgency-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  max-width: 800px;
+  margin-bottom: 64px;
+  color: var(--cream);
+}
+.urgency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1000px;
+}
+.urgency-item {
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,254,250,0.1);
+}
+.urgency-item h3 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.urgency-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ---- SCROLL REVEAL ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding-left: 24px !important; padding-right: 24px !important; }
+  .project-intro,
+  .values-section { grid-template-columns: 1fr; }
+  .project-intro-visual { min-height: 40vh; }
+  .spin-grid, .market-grid, .results-grid, .deliverables-grid { grid-template-columns: 1fr 1fr; }
+  .momento-cover { grid-template-columns: 60px 1fr; }
+  .momento-visual { display: none; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .invest-inner { grid-template-columns: 1fr; gap: 48px; }
+  .steps-row { grid-template-columns: 1fr; }
+  .urgency-grid { grid-template-columns: 1fr; }
+  .framework-steps { flex-direction: column; }
+  .framework-step::after { display: none; }
+  .framework-notes { flex-direction: column; gap: 16px; }
+  .crono-notes { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .spin-grid, .market-grid, .results-grid, .deliverables-grid { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">MNO</div>
+  <ul class="nav-links">
+    <li><a href="#projeto">Projeto</a></li>
+    <li><a href="#escopo">Escopo</a></li>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- 1. COVER -->
+<section class="cover">
+  <h1 class="cover-logo">
+    <span>M</span><span>N</span><span>O</span>
+  </h1>
+  <p class="cover-sub">Direção Criativa, Design System & Website para Cliente</p>
+  <div class="cover-line"></div>
+</section>
+
+<!-- 2. PROJECT INTRO -->
+<section class="project-intro" id="projeto">
+  <div class="project-intro-text">
+    <h2 class="reveal">NOME DO<br>PROJETO.</h2>
+    <p class="reveal">Descrição sobre o projeto. Contexto, escopo e visão geral do que será construído.</p>
+  </div>
+  <div class="project-intro-visual"></div>
+</section>
+
+<!-- 3. SPIN -->
+<section class="spin-section">
+  <span class="section-label reveal">Momento atual — Cliente</span>
+  <h2 class="reveal">Onde você está. O que isso implica.<br>E o que muda com a gente.</h2>
+  <div class="spin-grid">
+    <div class="spin-card reveal">
+      <h3>Situação</h3>
+      <p>Diagnóstico do cenário atual do cliente. Contexto de mercado, posicionamento vigente e materiais existentes.</p>
+    </div>
+    <div class="spin-card reveal">
+      <h3>Implicação</h3>
+      <p>Consequências de manter o status quo. Perda de posicionamento, oportunidades não capturadas, percepção desalinhada.</p>
+    </div>
+    <div class="spin-card reveal">
+      <h3>Solução</h3>
+      <p>Direção criativa sob medida. Design system, website e arsenal de vendas construídos com estratégia e craft.</p>
+    </div>
+    <div class="spin-card reveal">
+      <h3>Resultado</h3>
+      <p>Marca posicionada para liderança. Jornada de compra otimizada. Materiais que vendem antes do vendedor falar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MARKET ANALYSIS -->
+<section class="market-section">
+  <span class="section-label reveal">Análise rápida de mercado</span>
+  <h2 class="reveal">Onde a dor é mais forte<br>do que se pensa.</h2>
+  <div class="market-grid">
+    <div class="market-card reveal">
+      <div class="num">01</div>
+      <h3>Elemento 01</h3>
+      <p>Análise de mercado e posicionamento competitivo. Oportunidades identificadas.</p>
+    </div>
+    <div class="market-card reveal">
+      <div class="num">02</div>
+      <h3>Elemento 02</h3>
+      <p>Benchmark de referências no segmento. Padrões visuais e comunicação.</p>
+    </div>
+    <div class="market-card reveal">
+      <div class="num">03</div>
+      <h3>Elemento 03</h3>
+      <p>Gaps de percepção entre produto e marca. Desalinhamentos identificados.</p>
+    </div>
+    <div class="market-card reveal">
+      <div class="num">04</div>
+      <h3>Elemento 04</h3>
+      <p>Efeitos excessivos podem causar menor taxa de engajamento. Clareza > decoração.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. RESULTS -->
+<section class="results-section">
+  <span class="section-label reveal">O que está em jogo</span>
+  <h2 class="reveal">Resultados em jogo.</h2>
+  <div class="results-grid">
+    <div class="result-card reveal">
+      <div class="tag">Quick Win 1</div>
+      <h3>Nome do Resultado</h3>
+      <p>Descrição do resultado direto que o cliente captura com esse entregável.</p>
+    </div>
+    <div class="result-card reveal">
+      <div class="tag">Quick Win 2</div>
+      <h3>Nome do Resultado</h3>
+      <p>Descrição do resultado direto que o cliente captura com esse entregável.</p>
+    </div>
+    <div class="result-card reveal">
+      <div class="tag">Quick Win 3</div>
+      <h3>Nome do Resultado</h3>
+      <p>Descrição do resultado direto que o cliente captura com esse entregável.</p>
+    </div>
+    <div class="result-card reveal">
+      <div class="tag">Quick Win 4</div>
+      <h3>Nome do Resultado</h3>
+      <p>Descrição do resultado direto que o cliente captura com esse entregável.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MOMENTO 1 -->
+<section class="momento-cover" id="escopo">
+  <div class="momento-num"><span>1</span></div>
+  <div class="momento-content">
+    <span class="label">MOMENTO:</span>
+    <h2>Análise de negócio e diagnóstico.</h2>
+    <p>Imersão no negócio, entrevistas codificadas, mapeamento de objetivos.</p>
+  </div>
+  <div class="momento-visual">
+    <div class="gradient-blob gradient-1"></div>
+  </div>
+</section>
+
+<!-- DETAIL M1 -->
+<section class="detail-section">
+  <div class="detail-section-title">
+    <h2 class="reveal">Análise.</h2>
+    <div class="big-label">Direção<br>Documento Diretivo.</div>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-card reveal">
+      <div class="code">M. 1.1</div>
+      <h3>Imersão & Análise</h3>
+      <p>Entender os reais objetivos, público, produtos e diferenciais. Análise de site: layout, jornada, métricas. Análise de propostas comerciais e jornada de vendas.</p>
+    </div>
+    <div class="detail-card reveal">
+      <div class="code">M. 1.2</div>
+      <h3>Posicionamento & Fundamentos</h3>
+      <p>Mapeamento de oportunidades de melhoria, lapidação do posicionamento. Quais diretrizes iniciais vão alavancar resultados.</p>
+    </div>
+    <div class="detail-card reveal">
+      <div class="code">M. 1.3</div>
+      <h3>Documento Diretivo</h3>
+      <p>Documento enxuto e direto com mapeamento do momento atual, estratégia de posicionamento, ICPs e tagline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MOMENTO 2 -->
+<section class="momento-cover">
+  <div class="momento-num"><span>2</span></div>
+  <div class="momento-content">
+    <span class="label">MOMENTO:</span>
+    <h2>Elementos essenciais de marca.</h2>
+    <p>Elementos essenciais de marca para construção da nova jornada de compra, já planejada para futuro rebranding.</p>
+  </div>
+  <div class="momento-visual">
+    <div class="gradient-blob gradient-2"></div>
+  </div>
+</section>
+
+<!-- DETAIL M2 -->
+<section class="detail-section">
+  <div class="detail-section-title">
+    <h2 class="reveal">Ativos de Marca.</h2>
+    <div class="big-label">Sistema<br>Visual.</div>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-card reveal">
+      <div class="code">M. 2.1</div>
+      <h3>Elementos de Marca</h3>
+      <p>Paleta cromática calibrada e com hierarquia. Curadoria tipográfica, padrões visuais e aplicações.</p>
+    </div>
+    <div class="detail-card reveal">
+      <div class="code">M. 2.2</div>
+      <h3>Style Guide Short</h3>
+      <p>Documento que reúne ativos de marca, voltado para construção de site e apresentação com diretrizes e regras.</p>
+    </div>
+    <div class="detail-card reveal">
+      <div class="code">Brand Pack</div>
+      <h3>Pasta Completa</h3>
+      <p>Pasta com todos os ativos organizados, em todas as extensões necessárias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. MOMENTO 3 -->
+<section class="momento-cover">
+  <div class="momento-num"><span>3</span></div>
+  <div class="momento-content">
+    <span class="label">MOMENTO:</span>
+    <h2>Arsenal jornada de compra.</h2>
+    <p>Apresentação mestre em PPT e Canva. Construção visual em conjunto com conteúdos direcionados pela Cliente.</p>
+  </div>
+  <div class="momento-visual">
+    <div class="gradient-blob gradient-3"></div>
+  </div>
+</section>
+
+<!-- DETAIL M3 -->
+<section class="detail-section">
+  <div class="detail-section-title">
+    <h2 class="reveal">Apresentação Mestre.</h2>
+    <div class="big-label">Adapt.<br>Canva.</div>
+  </div>
+  <div class="detail-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="detail-card reveal">
+      <div class="code">M. 4.1</div>
+      <h3>Apresentação PPT</h3>
+      <p>Apresentação customizada com até 30 slides, editável. Roteiro estratégico co-criado com equipe comercial. Blocos modulares: institucional, dados de mercado, soluções, cases, investimento.</p>
+    </div>
+    <div class="detail-card reveal">
+      <div class="code">M. 4.2</div>
+      <h3>Adaptação Canva</h3>
+      <p>Adaptação completa para Canva. Toda equipe consegue editar mantendo o padrão visual. Templates com áreas pré-definidas e visualmente travadas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGÁVEIS -->
+<section class="deliverables-section">
+  <h2 class="reveal">Entregáveis.</h2>
+  <div class="deliverables-grid">
+    <div class="deliverable-item reveal">
+      <div class="num">01</div>
+      <h3>Entregável 01</h3>
+      <p>Linha descritiva do entregável.</p>
+      <div class="gain">→ Resultado / ganho direto</div>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="num">02</div>
+      <h3>Entregável 02</h3>
+      <p>Linha descritiva do entregável.</p>
+      <div class="gain">→ Resultado / ganho direto</div>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="num">03</div>
+      <h3>Entregável 03</h3>
+      <p>Linha descritiva do entregável.</p>
+      <div class="gain">→ Resultado / ganho direto</div>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="num">04</div>
+      <h3>Entregável 04</h3>
+      <p>Linha descritiva do entregável.</p>
+      <div class="gain">→ Resultado / ganho direto</div>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="num">05</div>
+      <h3>Entregável 05</h3>
+      <p>Linha descritiva do entregável.</p>
+      <div class="gain">→ Resultado / ganho direto</div>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="num">06</div>
+      <h3>Entregável 06</h3>
+      <p>Linha descritiva do entregável.</p>
+      <div class="gain">→ Resultado / ganho direto</div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section class="urgency-section">
+  <h2 class="reveal">Frase que reforce o que está bom.<br>E o porquê de evoluir.</h2>
+  <div class="urgency-grid">
+    <div class="urgency-item reveal">
+      <h3>Urgência Leve 01</h3>
+      <p>Duas linhas objetivas e relevantes para o contexto do cliente.</p>
+    </div>
+    <div class="urgency-item reveal">
+      <h3>Urgência Leve 02</h3>
+      <p>Duas linhas objetivas e relevantes para o contexto do cliente.</p>
+    </div>
+    <div class="urgency-item reveal">
+      <h3>Urgência Leve 03</h3>
+      <p>Duas linhas objetivas e relevantes para o contexto do cliente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="framework-section" id="framework">
+  <h2 class="reveal">MNO Framework</h2>
+  <p class="framework-sub reveal">Nosso processo de ponta a ponta</p>
+  <div class="framework-steps reveal">
+    <div class="framework-step">
+      <h3>Imersão</h3>
+      <p>Imersão através de entrevistas e análise de materiais</p>
+    </div>
+    <div class="framework-step">
+      <h3>Diretrizes</h3>
+      <p>Análise de informações e direcionamentos para próximas etapas</p>
+    </div>
+    <div class="framework-step">
+      <h3>POC</h3>
+      <p>Apresentação de sistema visual através de prova de conceito</p>
+    </div>
+    <div class="framework-step">
+      <h3>Documentação</h3>
+      <p>Após aprovação, os documentos de marca serão desenvolvidos</p>
+    </div>
+    <div class="framework-step">
+      <h3>Entrega</h3>
+      <p>Entrega de todos os ativos organizados e passagem de bastão</p>
+    </div>
+  </div>
+  <div class="framework-notes reveal">
+    <span>2 POCs (provas de conceito) incluídas no escopo.</span>
+    <span>Até 8 horas de entrevistas.</span>
+    <span>Relatórios quinzenais.</span>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section class="cronograma-section">
+  <h2 class="reveal">Cronograma</h2>
+  <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:48px; letter-spacing:0.1em; text-transform:uppercase;" class="reveal">Total: 80 dias</p>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <h3>Momento 1</h3>
+      <div class="duration">Análise e diagnóstico</div>
+      <p>M. 1.1 Análise e imersão → M. 1.2 Direção → M. 1.3 Documento diretivo</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Momento 2</h3>
+      <div class="duration">Ativos de marca</div>
+      <p>M. 2.1 Ativos de marca → M. 2.2 Sistema visual essencial</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Momento 3</h3>
+      <div class="duration">Website</div>
+      <p>M. 3.1 Home → M. 3.2 Sobre → M. 3.3 Soluções → M. 3.4 Blog → M. 3.5 Escape Room</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Momento 4</h3>
+      <div class="duration">Arsenal de vendas</div>
+      <p>M. 4.1 Apresentação PPT → M. 4.2 Adaptação Canva</p>
+    </div>
+  </div>
+  <div class="crono-notes reveal">
+    <span>Cronograma passa a contar a partir do primeiro pagamento.</span>
+    <span>Pode sofrer ajustes de acordo com alterações ou demora em aprovações.</span>
+    <span>Novas demandas podem ser adicionadas com ajuste de prazo.</span>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="invest-section" id="investimento">
+  <div class="invest-inner">
+    <div class="invest-left reveal">
+      <h2>Investimento.</h2>
+      <div class="service-name">Nome do Serviço</div>
+      <div class="price-main">Ax de R$ X</div>
+      <div class="price-alt">ou R$ XX.XXX à vista</div>
+      <div class="price-alt">ou 8x de R$ X.XXX + juros</div>
+      <p class="price-note">Cronograma inicia após confirmação do primeiro pagamento. Proposta válida para início em março/2026.</p>
+    </div>
+    <div class="invest-right reveal">
+      <h3>O que está incluso</h3>
+      <ul class="incluso-list">
+        <li>Entrega + 1 linha de detalhes fortes</li>
+        <li>Entrega + 1 linha de detalhes fortes</li>
+        <li>Entrega + 1 linha de detalhes fortes</li>
+        <li>Entrega + 1 linha de detalhes fortes</li>
+        <li>Entrega + 1 linha de detalhes fortes</li>
+        <li>8 horas de imersão (presencial ou remoto)</li>
+        <li>2 POCs incluídas</li>
+        <li>Revisões por etapa (até 2 rodadas)</li>
+      </ul>
+      <p class="exclusion">Desenvolvimento front-end não incluso. Pode ser conduzido via parceiro com gestão MNO ou com player de escolha da Cliente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section class="next-steps">
+  <h2 class="reveal">Próximos Passos</h2>
+  <div class="steps-row reveal">
+    <div class="step-item">
+      <h3>Avaliação</h3>
+      <p>Análise da proposta e alinhamento de eventuais dúvidas. Estamos disponíveis para uma call de esclarecimento.</p>
+    </div>
+    <div class="step-item">
+      <h3>Aceite e Onboarding</h3>
+      <p>Formalização, reunião de acolhimento e alinhamento de processos, acessos e agenda.</p>
+    </div>
+    <div class="step-item">
+      <h3>Kick-off</h3>
+      <p>Até 7 dias após 1º pagamento. Início do Momento 1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="values-visual">
+    <div class="values-visual-inner">
+      Design e<br>Craft.
+    </div>
+  </div>
+  <div class="values-content">
+    <h2 class="reveal">DESIGN E CRAFT.</h2>
+    <div class="value-item reveal">
+      <h3>Estratégia.</h3>
+      <p>Design pensado em resultado. Cada escolha molda o posicionamento, impacto e futuro de uma marca.</p>
+    </div>
+    <div class="value-item reveal">
+      <h3>Obsessão.</h3>
+      <p>Tipos, pesos, respiros, cortes. O craft não é vaidade, é ferramenta que gera poder para marcas que querem a liderança.</p>
+    </div>
+    <div class="value-item reveal">
+      <h3>Exclusividade.</h3>
+      <p>Apenas 2 clientes simultaneamente faz com que nossa energia seja gasta em projetos e não contas.</p>
+    </div>
+    <div class="value-item reveal">
+      <h3>Imersão.</h3>
+      <p>Reuniões sistemáticas com times e lideranças, visita a operação, análise de materiais e documentos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contato">
+  <div class="footer-big reveal">Craft Absoluto.</div>
+  <div class="footer-contacts reveal">
+    <a href="mailto:victormerino@mnoestudio.com">victormerino@mnoestudio.com</a>
+    <a href="tel:+5511975308304">+55 11 97530-8304</a>
+    <a href="https://www.linkedin.com/company/mnoestudio" target="_blank">LinkedIn: MNOESTUDIO</a>
+    <a href="https://www.instagram.com/mno.estudiocriativo" target="_blank">Instagram: @MNO.ESTUDIOCRIATIVO</a>
+    <a href="https://www.mnoestudio.com" target="_blank">www.mnoestudio.com</a>
+  </div>
+  <div class="footer-bottom">
+    © 2026 MNO Estúdio Criativo
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
